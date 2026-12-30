@@ -1,0 +1,39 @@
+[package]
+name = "nockr-p2p"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+description = "QUIC v1 libp2p networking, EquiX-authenticated mainnet sync, and peer scoring for nockchain-rs"
+
+[dependencies]
+async-trait.workspace = true
+bincode.workspace = true
+blake3.workspace = true
+bytes.workspace = true
+cbor4ii.workspace = true
+equix.workspace = true
+futures.workspace = true
+libp2p.workspace = true
+nockr-consensus.workspace = true
+nockr-mempool.workspace = true
+nockr-primitives.workspace = true
+nockr-storage.workspace = true
+parking_lot.workspace = true
+rand.workspace = true
+serde.workspace = true
+serde_bytes.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+zstd.workspace = true
+
+[dev-dependencies]
+base64.workspace = true
+serde_json.workspace = true
+tempfile.workspace = true
+
+[lints]
+workspace = true

@@ -1,0 +1,39 @@
+[package]
+name = "nockr-rpc"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+description = "Public gRPC v2/v3, authenticated private mining gRPC, and HTTP/Prometheus APIs for nockchain-rs"
+
+[dependencies]
+axum.workspace = true
+bytes.workspace = true
+futures.workspace = true
+hex.workspace = true
+nockr-consensus.workspace = true
+nockr-mempool.workspace = true
+nockr-p2p.workspace = true
+nockr-primitives.workspace = true
+nockr-storage.workspace = true
+prost.workspace = true
+prost-types.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+tokio-stream.workspace = true
+tonic.workspace = true
+tracing.workspace = true
+
+[build-dependencies]
+tonic-build.workspace = true
+
+[dev-dependencies]
+base64.workspace = true
+serde_json.workspace = true
+tempfile.workspace = true
+
+[lints]
+workspace = true

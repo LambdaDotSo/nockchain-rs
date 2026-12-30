@@ -1,0 +1,27 @@
+[package]
+name = "nockr-primitives"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+description = "Zero-unsafe Nockchain cryptographic, noun, jam/cue, treap, block, and transaction primitives"
+
+[dependencies]
+blake3.workspace = true
+bs58.workspace = true
+hex.workspace = true
+num-bigint.workspace = true
+num-traits.workspace = true
+once_cell.workspace = true
+rayon.workspace = true
+serde.workspace = true
+smallvec.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+base64.workspace = true
+serde_json.workspace = true
+
+[lints]
+workspace = true

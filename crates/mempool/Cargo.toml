@@ -1,0 +1,24 @@
+[package]
+name = "nockr-mempool"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+description = "Pre-validated fee-rate-ordered mempool with O(1) conflict index and RBF for nockchain-rs"
+
+[dependencies]
+nockr-consensus.workspace = true
+nockr-primitives.workspace = true
+nockr-storage.workspace = true
+parking_lot.workspace = true
+serde.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+
+[dev-dependencies]
+base64.workspace = true
+serde_json.workspace = true
+
+[lints]
+workspace = true

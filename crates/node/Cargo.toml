@@ -1,0 +1,43 @@
+[package]
+name = "nockchain-rs"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+description = "High-performance, zero-trust Rust execution and consensus client for Nockchain"
+
+[[bin]]
+name = "nockchain-rs"
+path = "src/main.rs"
+
+[dependencies]
+anyhow.workspace = true
+base64.workspace = true
+clap.workspace = true
+clap_complete.workspace = true
+crossterm.workspace = true
+nockr-consensus.workspace = true
+nockr-mempool.workspace = true
+nockr-p2p.workspace = true
+nockr-primitives.workspace = true
+nockr-rpc.workspace = true
+nockr-storage.workspace = true
+parking_lot.workspace = true
+ratatui.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tokio.workspace = true
+tonic.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+
+[features]
+default = []
+gpu = ["nockr-consensus/gpu"]
+
+[lints]
+workspace = true

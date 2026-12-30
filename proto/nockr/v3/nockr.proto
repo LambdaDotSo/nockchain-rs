@@ -1,0 +1,134 @@
+syntax = "proto3";
+
+package nockr.v3;
+
+// Next-generation streaming, batching, and operational gRPC service for nockr.
+service NockrStreamService {
+  // Real-time reorg-aware stream of committed/reverted/reorged blocks directly from ExEx.
+  rpc SubscribeBlocks(SubscribeBlocksRequest) returns (stream ChainEvent);
+
+  // Query live UTXO totals across multiple lock-root first-names inside one MVCC snapshot.
+  rpc BatchGetBalances(BatchGetBalancesRequest) returns (BatchGetBalancesResponse);
+
+  // Submit a canonical jammed raw-tx directly (zero proto re-encoding overhead).
+  rpc SubmitRawTxJam(SubmitRawTxJamRequest) returns (SubmitRawTxJamResponse);
+
+  // Live node, storage, mempool, and P2P health telemetry.
+  rpc GetNodeStatus(GetNodeStatusRequest) returns (NodeStatusResponse);
+
+  // Fetch the current active ZK-PoW or AI-PoW candidate block template.
+  rpc GetBlockTemplate(GetBlockTemplateRequest) returns (BlockTemplateResponse);
+
+  // Submit a solved PoW artifact for an active or recent candidate block template.
+  rpc SubmitSolvedBlock(SubmitSolvedBlockRequest) returns (SubmitSolvedBlockResponse);
+
+  // Stream fresh block templates on every tip commit, reorg, or mining config change.
+  rpc SubscribeBlockTemplates(SubscribeBlockTemplatesRequest) returns (stream BlockTemplateResponse);
+}
+
+message SubscribeBlocksRequest {
+  // Include individual created/spent note names in events.
+  bool include_utxo_diffs = 1;
+}
+
+enum ChainEventKind {
+  CHAIN_EVENT_KIND_UNSPECIFIED = 0;
+  CHAIN_EVENT_KIND_COMMITTED = 1;
+  CHAIN_EVENT_KIND_REVERTED = 2;
+  CHAIN_EVENT_KIND_REORGED = 3;
+}
+
+message ChainEvent {
+  ChainEventKind kind = 1;
+  uint64 tip_height = 2;
+  string tip_hash_b58 = 3;
+  repeated uint64 affected_heights = 4;
+  uint32 created_utxo_count = 5;
+  uint32 spent_utxo_count = 6;
+}
+
+message BatchGetBalancesRequest {
+  repeated string first_names_b58 = 1;
+  uint32 max_notes_per_address = 2;
+}
+
+message AddressBalanceSummary {
+  string first_name_b58 = 1;
+  uint64 total_nicks = 2;
+  uint32 utxo_count = 3;
+  bool truncated = 4;
+}
+
+message BatchGetBalancesResponse {
+  uint64 snapshot_height = 1;
+  string snapshot_block_id_b58 = 2;
+  repeated AddressBalanceSummary balances = 3;
+}
+
+message SubmitRawTxJamRequest {
+  bytes raw_tx_jam = 1;
+}
+
+message SubmitRawTxJamResponse {
+  bool accepted = 1;
+  string tx_id_b58 = 2;
+  uint64 fee_nicks = 3;
+  uint64 size_bits = 4;
+  string error = 5;
+}
+
+message GetNodeStatusRequest {}
+
+message NodeStatusResponse {
+  string version = 1;
+  uint64 tip_height = 2;
+  string tip_hash_b58 = 3;
+  uint64 live_utxo_count = 4;
+  uint64 mempool_tx_count = 5;
+  uint64 mempool_total_bytes = 6;
+  uint32 connected_peers = 7;
+  uint64 total_disk_bytes = 8;
+  double compression_ratio = 9;
+}
+
+enum MiningPuzzleKind {
+  MINING_PUZZLE_KIND_UNSPECIFIED = 0;
+  MINING_PUZZLE_KIND_ZK = 1;
+  MINING_PUZZLE_KIND_AI = 2;
+}
+
+message GetBlockTemplateRequest {
+  MiningPuzzleKind puzzle_kind = 1;
+}
+
+message SubscribeBlockTemplatesRequest {
+  // UNSPECIFIED streams both ZK and AI templates; ZK or AI filters to that puzzle.
+  MiningPuzzleKind puzzle_kind = 1;
+}
+
+message BlockTemplateResponse {
+  MiningPuzzleKind puzzle_kind = 1;
+  uint64 height = 2;
+  string parent_hash_b58 = 3;
+  string block_commitment_b58 = 4;
+  string ai_pow_commit_hex = 5;
+  string target_hex = 6;
+  uint64 timestamp = 7;
+  uint64 total_fees = 8;
+  uint32 tx_count = 9;
+  bytes effect_jam = 10;
+  bytes header_without_pow_jam = 11;
+}
+
+message SubmitSolvedBlockRequest {
+  string block_commitment_b58 = 1;
+  MiningPuzzleKind puzzle_kind = 2;
+  bytes pow_jam = 3;
+}
+
+message SubmitSolvedBlockResponse {
+  bool accepted = 1;
+  string block_hash_b58 = 2;
+  uint64 height = 3;
+  string error = 4;
+}

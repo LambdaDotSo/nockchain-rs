@@ -1,0 +1,95 @@
+[workspace]
+members = [
+    "crates/primitives",
+    "crates/storage",
+    "crates/consensus",
+    "crates/mempool",
+    "crates/p2p",
+    "crates/rpc",
+    "crates/node",
+]
+resolver = "2"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+authors = ["Lambda Collective"]
+repository = "https://github.com/LambdaDotSo/nockchain-rs"
+homepage = "https://github.com/LambdaDotSo/nockchain-rs"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+warnings = { level = "deny", priority = -1 }
+
+[workspace.lints.clippy]
+unwrap_used = "deny"
+expect_used = "warn"
+panic = "warn"
+
+[workspace.dependencies]
+anyhow = "1.0"
+async-trait = "0.1"
+axum = "0.8"
+base64 = "0.22"
+bincode = { version = "2.0.0-rc.3", features = ["serde"] }
+blake3 = "1.5"
+bs58 = "0.5"
+bytes = "1.9"
+cbor4ii = { version = "=0.3.3", features = ["serde1", "use_std"] }
+clap = { version = "4.5", features = ["derive", "color"] }
+clap_complete = "4.5"
+crc32fast = "1.4"
+crossterm = "0.28"
+equix = "0.2"
+futures = "0.3"
+hex = "0.4"
+libp2p = { version = "0.55", features = [
+    "tokio",
+    "quic",
+    "noise",
+    "yamux",
+    "identify",
+    "ping",
+    "kad",
+    "gossipsub",
+    "request-response",
+    "macros",
+    "dns",
+] }
+num-bigint = { version = "0.4", features = ["serde"] }
+num-traits = "0.2"
+once_cell = "1.21"
+parking_lot = "0.12"
+prost = "0.13"
+prost-types = "0.13"
+rand = "0.8"
+ratatui = "0.29"
+rayon = "1.10"
+libmdbx = "0.9"
+serde = { version = "1.0", features = ["derive"] }
+serde_bytes = "0.11"
+serde_json = "1.0"
+sha2 = "0.10"
+smallvec = "1.13"
+tempfile = "3.14"
+thiserror = "2.0"
+tokio = { version = "1.42", features = ["full"] }
+tokio-stream = "0.1"
+tonic = "0.12"
+tonic-build = "0.12"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt", "json"] }
+zstd = "0.13"
+
+nockr-primitives = { path = "crates/primitives" }
+nockr-storage = { path = "crates/storage" }
+nockr-consensus = { path = "crates/consensus" }
+nockr-mempool = { path = "crates/mempool" }
+nockr-p2p = { path = "crates/p2p" }
+nockr-rpc = { path = "crates/rpc" }
+
+[profile.release]
+# Thin LTO enables cross-crate inlining across `primitives` / `consensus` / `storage`
+# while preserving default `panic = "unwind"` required by `catch_unwind` around NockVM / Plonky3.
+lto = "thin"

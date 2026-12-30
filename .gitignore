@@ -1,0 +1,14 @@
+/target
+**/*.rs.bk
+*.db
+*.mdb
+*.mdbx
+*.lock
+!Cargo.lock
+.DS_Store
+/data/
+!crates/primitives/data/legacy_ai_checkpoints.bin
+nockchain-data/
+nockr-data/
+vk-cache/
+*.log

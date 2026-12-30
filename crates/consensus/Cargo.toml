@@ -1,0 +1,49 @@
+[package]
+name = "nockr-consensus"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+description = "Mainnet-parity Nockchain block validation, ASERT, ZK/AI-PoW STARK verification, and mining templates"
+
+[dependencies]
+ai-pow = { git = "https://github.com/nockchain/nockchain.git", rev = "ed87a7b6ff97775993a1d6e3393497af630a6c56", features = ["zk"] }
+ai-pow-zk = { git = "https://github.com/nockchain/nockchain.git", rev = "ed87a7b6ff97775993a1d6e3393497af630a6c56", features = ["recursion"] }
+bincode.workspace = true
+blake3.workspace = true
+bytemuck = { version = "1.21", features = ["derive"], optional = true }
+nockchain-math = { git = "https://github.com/nockchain/nockchain.git", rev = "ed87a7b6ff97775993a1d6e3393497af630a6c56" }
+nockr-primitives.workspace = true
+nockr-storage.workspace = true
+nockvm = { git = "https://github.com/nockchain/nockchain.git", rev = "ed87a7b6ff97775993a1d6e3393497af630a6c56" }
+noun-serde = { git = "https://github.com/nockchain/nockchain.git", rev = "ed87a7b6ff97775993a1d6e3393497af630a6c56" }
+num-bigint.workspace = true
+num-traits.workspace = true
+p3-commit = { git = "https://github.com/Plonky3/Plonky3.git", rev = "11cc5849a1b57a2f520d6edc608b9e516517d841" }
+p3-dft = { git = "https://github.com/Plonky3/Plonky3.git", rev = "11cc5849a1b57a2f520d6edc608b9e516517d841", features = ["parallel"] }
+p3-field = { git = "https://github.com/Plonky3/Plonky3.git", rev = "11cc5849a1b57a2f520d6edc608b9e516517d841" }
+p3-goldilocks = { git = "https://github.com/Plonky3/Plonky3.git", rev = "11cc5849a1b57a2f520d6edc608b9e516517d841" }
+p3-matrix = { git = "https://github.com/Plonky3/Plonky3.git", rev = "11cc5849a1b57a2f520d6edc608b9e516517d841" }
+p3-merkle-tree = { git = "https://github.com/Plonky3/Plonky3.git", rev = "11cc5849a1b57a2f520d6edc608b9e516517d841" }
+p3-symmetric = { git = "https://github.com/Plonky3/Plonky3.git", rev = "11cc5849a1b57a2f520d6edc608b9e516517d841" }
+parking_lot.workspace = true
+pollster = { version = "0.4", optional = true }
+rayon.workspace = true
+serde.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+wgpu = { version = "24", optional = true }
+zkvm-jetpack = { git = "https://github.com/nockchain/nockchain.git", rev = "ed87a7b6ff97775993a1d6e3393497af630a6c56" }
+
+[features]
+default = []
+gpu = ["dep:wgpu", "dep:pollster", "dep:bytemuck"]
+
+[dev-dependencies]
+base64.workspace = true
+serde_json.workspace = true
+tempfile.workspace = true
+
+[lints]
+workspace = true
